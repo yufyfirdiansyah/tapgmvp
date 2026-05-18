@@ -34,6 +34,11 @@ soybean = fetch_data("ZS=F")
 
 print("Calculating technical indicators & specific deltas...")
 
+# --- Handle Pre-market or Non-trading day (Volume = 0) ---
+if len(tapg) > 0 and tapg['Volume'].iloc[-1] == 0:
+    print("Warning: Latest TAPG row has 0 volume (market closed or pre-market). Slicing to use the last active trading day.")
+    tapg = tapg.iloc[:-1]
+
 # --- TAPG Technicals ---
 tapg_close = float(tapg['Close'].iloc[-1])
 tapg_open = float(tapg['Open'].iloc[-1])
